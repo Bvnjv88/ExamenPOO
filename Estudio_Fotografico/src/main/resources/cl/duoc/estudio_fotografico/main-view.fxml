@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.estudio_fotografico.Controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefWidth="1175.0" spacing="15.0" style="-fx-background-color: #1e293b; -fx-padding: 14 20;">
+            <children>
+                <Label style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Estudio Fotográfico — Gestión de Sesiones" />
+            </children>
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="390.0" style="-fx-background-color: #f8fafc;">
+            <content>
+                <VBox spacing="12.0" style="-fx-padding: 16;">
+                    <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="1. Datos del Cliente" />
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="35.0" />
+                                <ColumnConstraints percentWidth="65.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                            <children>
+                                <Label text="RUT:" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Nombre:" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtNombre" promptText="Ej: Camila" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Apellido:" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtApellido" promptText="Ej: Rojas" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Email:" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtEmail" promptText="correo@ejemplo.cl" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                <Label text="Teléfono (9 díg.):" GridPane.rowIndex="4" />
+                                <TextField fx:id="txtTelefono" promptText="912345678" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                            </children>
+                        </GridPane>
+
+                        <Separator />
+
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="2. Datos de la Sesión" />
+                        <GridPane hgap="8.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="35.0" />
+                                <ColumnConstraints percentWidth="65.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
+                            <children>
+                                <Label text="ID Sesión:" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtId" promptText="SES-1001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Fecha:" GridPane.rowIndex="1" />
+                                <DatePicker fx:id="dpFecha" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Horas:" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtHoras" promptText="Ej: 2" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Estado:" GridPane.rowIndex="3" />
+                                <ComboBox fx:id="cbxEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            </children>
+                        </GridPane>
+
+                        <HBox spacing="16.0">
+                            <children>
+                                <RadioButton fx:id="rbRetrato" onAction="#onTipoSesionChanged" selected="true" text="Retrato">
+                                    <toggleGroup>
+                                        <ToggleGroup fx:id="tgTipoSesion" />
+                                    </toggleGroup>
+                                </RadioButton>
+                                <RadioButton fx:id="rbEvento" onAction="#onTipoSesionChanged" text="Evento" toggleGroup="$tgTipoSesion" />
+                            </children>
+                        </HBox>
+
+                        <!-- Panel específico para Retrato -->
+                        <VBox fx:id="boxRetrato" spacing="8.0" style="-fx-background-color: #e2e8f0; -fx-padding: 10; -fx-background-radius: 6;">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Detalle de Retrato" />
+                                <GridPane hgap="8.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="40.0" />
+                                        <ColumnConstraints percentWidth="60.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Tipo de Fondo:" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cbxFondo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Fotos Editadas:" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtFotosEditadas" promptText="10 a 50" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Panel específico para Evento -->
+                        <VBox fx:id="boxEvento" managed="false" spacing="8.0" style="-fx-background-color: #e2e8f0; -fx-padding: 10; -fx-background-radius: 6;" visible="false">
+                            <children>
+                                <Label style="-fx-font-weight: bold;" text="Detalle de Evento" />
+                                <GridPane hgap="8.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="45.0" />
+                                        <ColumnConstraints percentWidth="55.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Tipo de Evento:" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cbxTipoEvento" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label text="Fotógrafos (1-3):" GridPane.rowIndex="1" />
+                                        <Spinner fx:id="spnFotografos" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <Label fx:id="lblCostoEstimado" style="-fx-font-weight: bold; -fx-text-fill: #0369a1;" text="Costo Total: $0" />
+
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="btnRegistrar" maxWidth="1.7976931348623157E308" onAction="#onRegistrar" text="Registrar" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnActualizar" maxWidth="1.7976931348623157E308" onAction="#onActualizar" text="Actualizar" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="btnEliminar" maxWidth="1.7976931348623157E308" onAction="#onEliminar" text="Eliminar" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="btnLimpiar" maxWidth="1.7976931348623157E308" onAction="#onLimpiar" text="Limpiar" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="lblMensaje" style="-fx-font-size: 12px;" wrapText="true" />
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox prefWidth="776.0" spacing="12.0" style="-fx-padding: 16;">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <TextField fx:id="txtBuscar" onKeyReleased="#onBuscar" promptText="Buscar por ID (SES-...) o RUT cliente..." HBox.hgrow="ALWAYS" />
+                        <ComboBox fx:id="cbxFiltroEstado" onAction="#onFiltrarEstado" prefWidth="160.0" promptText="Todos los estados" />
+                        <Button onAction="#onRefrescar" text="Recargar" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tblSesiones" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="90.0" text="ID" />
+                        <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo" />
+                        <TableColumn fx:id="colCliente" prefWidth="175.0" text="Cliente (RUT)" />
+                        <TableColumn fx:id="colFecha" prefWidth="95.0" text="Fecha" />
+                        <TableColumn fx:id="colHoras" prefWidth="60.0" text="Horas" />
+                        <TableColumn fx:id="colDetalle" prefWidth="195.0" text="Detalle Específico" />
+                        <TableColumn fx:id="colEstado" prefWidth="105.0" text="Estado" />
+                        <TableColumn fx:id="colCosto" prefWidth="95.0" text="Costo ($)" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
